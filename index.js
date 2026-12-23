@@ -24,7 +24,7 @@ const menu = (env) => ({inline_keyboard:[
 function fmt(u){return ASSETS.map(a=>"• <b>"+a+"</b>: <code>"+esc(u.balances[a]||"0")+"</code>").join("\n");}
 async function handleMessage(env,m) {
  const id=m.from.id, chat=m.chat.id, t=(m.text||"").trim();
- if (t==="/start" || t==="/menu") return send(env,chat,"🧪 <b>Crypto Testnet Demo</b>\n\nТестовый кошелёк с вымышленными балансами. Реальных денег, переводов и подключения кошельков нет.",menu);
+ if (t==="/start" || t==="/menu") return send(env,chat,"🧪 <b>Crypto Testnet Demo</b>\n\nТестовый кошелёк с вымышленными балансами. Реальных денег, переводов и подключения кошельков нет.",menu(env));
  if (t.startsWith("/give")) {
    if (String(id)!==String(env.ADMIN_ID)) return send(env,chat,"⛔ Эта команда недоступна.");
    const p=t.split(/\s+/), amount=Number(p[1]), asset=(p[2]||"USDT").toUpperCase();
@@ -33,7 +33,7 @@ async function handleMessage(env,m) {
    u.history.unshift("+"+amount+" "+asset+" — админское начисление"); u.history=u.history.slice(0,20); await saveUser(env,id,u);
    return send(env,chat,"✅ Начислено <b>"+amount+" "+asset+"</b> тестовых единиц.");
  }
- return send(env,chat,"Открой меню командой /menu.",menu);
+ return send(env,chat,"Открой меню командой /menu.",menu(env));
 }
 async function handleCallback(env,q) {
  const id=q.from.id, chat=q.message.chat.id, data=q.data;
