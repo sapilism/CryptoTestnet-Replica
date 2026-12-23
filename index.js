@@ -14,13 +14,13 @@ async function api(env,method,payload) {
 async function send(env,chat_id,text,keyboard) {
   return api(env,"sendMessage",{chat_id,text,parse_mode:"HTML",reply_markup:keyboard});
 }
-const menu = {inline_keyboard:[
+const menu = (env) => ({inline_keyboard:[
  [{text:"💼 Wallet",callback_data:"wallet"},{text:"📊 Market",callback_data:"market"}],
  [{text:"🔁 Exchange",callback_data:"exchange"},{text:"🧾 Checks",callback_data:"checks"}],
  [{text:"📨 Invoices",callback_data:"invoices"},{text:"🔔 Subscriptions",callback_data:"subscriptions"}],
  [{text:"📜 History",callback_data:"history"},{text:"⚙️ Settings",callback_data:"settings"}],
- [{text:"🌐 Open Mini App",web_app:{url:"__APP_URL__"}}]
-]};
+ [{text:"🌐 Open Mini App",web_app:{url:env.APP_URL}}]
+]});
 function fmt(u){return ASSETS.map(a=>"• <b>"+a+"</b>: <code>"+esc(u.balances[a]||"0")+"</code>").join("\n");}
 async function handleMessage(env,m) {
  const id=m.from.id, chat=m.chat.id, t=(m.text||"").trim();
@@ -47,7 +47,7 @@ async function handleCallback(env,q) {
  if(data==="subscriptions") text="🔔 <b>Subscriptions</b>\n\nДемо-раздел подписок.";
  if(data==="settings") text="⚙️ <b>Settings</b>\n\nНастройки демонстрационного бота.";
  await api(env,"answerCallbackQuery",{callback_query_id:q.id});
- return api(env,"editMessageText",{chat_id:chat,message_id:q.message.message_id,text,parse_mode:"HTML",reply_markup:menu});
+ return api(env,"editMessageText",{chat_id:chat,message_id:q.message.message_id,text,parse_mode:"HTML",reply_markup:menu(env)});
 }
 const APP = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crypto Testnet Demo</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
 :root{color-scheme:dark;--bg:#0e1220;--card:#1a2032;--line:#2b3450;--accent:#8d78ff}*{box-sizing:border-box}body{margin:0;padding:20px;background:radial-gradient(ellipse at top,#25204a,#0e1220 55%);color:#f6f5ff;font:15px system-ui}header{display:flex;justify-content:space-between;align-items:center;margin:10px 0 22px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#b9afff}h1{font-size:24px;margin:4px 0}.pill{border:1px solid #554b88;border-radius:20px;padding:7px 10px;color:#d4ccff;font-size:11px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}.muted{color:#9ba6c1;font-size:12px}.total{font-size:29px;font-weight:750;margin:8px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#211e3b;border:1px solid #403765;border-radius:15px;padding:16px 12px;color:#f5f2ff;text-align:left;font-weight:650}.tile span{display:block;font-size:20px;margin-bottom:8px}.asset{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.note{font-size:11px;color:#b8b0df;line-height:1.5}button{font:inherit}</style></head><body>
