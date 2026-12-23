@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Testnet Demo</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#1a2030;--muted:#9ba6bd;--accent:#8b72ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#17132b,#10131d 48%);color:#f5f6fb;font:15px system-ui;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}
+h1{font-size:23px;margin:0}.tag{color:#c5baff;font-size:12px}
+.card{background:var(--panel);border:1px solid #2a3146;border-radius:18px;padding:17px;margin:12px 0}
+.balance{font-size:30px;font-weight:750;margin:8px 0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:#292444;color:white;border:1px solid #51447f;border-radius:13px;padding:14px;font-weight:650;font-size:14px}
+button:active{opacity:.75}.asset{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #30364a}
+.notice{color:#d5cfff;background:#26213e;border-radius:12px;padding:12px;font-size:12px}
+</style></head>
+<body>
+<header><div><div class="tag">EDUCATIONAL SANDBOX</div><h1>Crypto Testnet</h1></div><div>🧪</div></header>
+<section class="card"><div class="muted">TOTAL DEMO BALANCE</div><div class="balance">0.00 USDT</div><div class="muted">Fictional values · no real funds</div></section>
+<div class="grid">
+<button onclick="show('Wallet')">💼 Wallet</button><button onclick="show('Market')">📊 Market</button>
+<button onclick="show('Exchange')">🔁 Exchange</button><button onclick="show('Checks')">🧾 Checks</button>
+<button onclick="show('Invoices')">📨 Invoices</button><button onclick="show('Subscriptions')">🔔 Subscriptions</button>
+<button onclick="show('History')">📜 History</button><button onclick="show('Settings')">⚙️ Settings</button>
+</div>
+<section class="card"><h3 id="sectionTitle">Wallet</h3><div id="sectionBody"></div></section>
+<p class="notice">Demo only. This mini app does not connect to wallets, blockchains, payment systems or real trading.</p>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const assets=['USDT','TON','BTC','DOGE','LTC','ETH','BNB','TRX','USDC'];
+function show(name){document.getElementById('sectionTitle').textContent=name;
+const body=document.getElementById('sectionBody');
+if(name==='Wallet'){body.innerHTML=assets.map(a=>'<div class="asset"><b>'+a+'</b><span>0.000000</span></div>').join('')}
+else{body.textContent=name+' is a demo interface preview. No real transactions are performed.'}}
+show('Wallet');
+</script></body></html>
