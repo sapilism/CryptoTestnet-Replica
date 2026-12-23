@@ -1,4 +1,4 @@
-const ASSETS = ["USDT","TON","BTC","DOGE","LTC","ETH","BNB","TRX","USDC"];
+const ASSETS = ["USDT","TON","BTC","DOGE","LTC","ETH","BNB","TRX","USDC"];\nconst USERS = new Map();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const key = id => "user:" + id;
 async function getUser(env,id) {
