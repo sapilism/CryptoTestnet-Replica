@@ -1,23 +1,16 @@
 # CryptoTestnet Replica — educational demo
 
-Independent Telegram bot + Mini App with fictional test balances. This is not the original CryptoTestnetBot and does not connect to blockchains, wallets, exchanges, payment systems, or real funds.
+Independent Telegram bot + Mini App with fictional test balances. Not the original bot. No blockchain, wallet, exchange, payment, or real-fund connections.
 
-## Cloudflare deployment
-1. Create a Workers KV namespace named `BOT_DATA`.
-2. Copy its namespace ID into `wrangler.toml`, replacing `REPLACE_WITH_KV_NAMESPACE_ID`.
-3. In the Worker settings, add secrets/variables:
-   - `BOT_TOKEN`: token from BotFather (secret)
-   - `WEBHOOK_SECRET`: a long random secret string (secret)
-   - `ADMIN_ID`: your numeric Telegram user ID
-4. Deploy with `npx wrangler deploy`.
-5. Set the Telegram webhook to:
-   `https://YOUR-WORKER.workers.dev/telegram/YOUR_WEBHOOK_SECRET`
-   Use Telegram's setWebhook API from a private browser/API tool; never publish the token.
-6. Open `https://YOUR-WORKER.workers.dev/app` for the Mini App.
+## Quick Cloudflare deploy
+1. Import this repository into Cloudflare Workers & Pages as a Worker.
+2. Build command: leave empty. Deploy command: `npx wrangler deploy`.
+3. Add variables/secrets: `BOT_TOKEN`, `ADMIN_ID`, `WEBHOOK_SECRET`, and `APP_URL` (your Worker URL + `/app`).
+4. Set Telegram webhook to `https://YOUR-WORKER.workers.dev/telegram/YOUR_WEBHOOK_SECRET`.
 
 ## Commands
 - `/start`, `/menu`
-- `/give 10000 USDT` — only the Telegram account whose ID equals `ADMIN_ID` can use it. It adds fictional demo units.
+- `/give 10000 USDT` — only the Telegram account matching `ADMIN_ID` can use it.
 
-## Notes
-The menu includes Wallet, Market, Exchange, Checks, Invoices, Subscriptions, History, and Settings. Several sections are interface previews and are not fully implemented yet. This is a starter version, not a feature-complete clone.
+## Important
+This quick-start build stores demo balances in Worker memory only. They can reset when the Worker instance is recycled or traffic is routed elsewhere. Add persistent storage (KV or D1) later for durable balances. Some menu sections are UI previews, not full implementations.
